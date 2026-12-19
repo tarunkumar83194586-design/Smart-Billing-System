@@ -1,15 +1,14 @@
 import os
 import psycopg2
 
+
 def connection():
     try:
+        database_url = os.environ["DATABASE_URL"]
+
         con = psycopg2.connect(
-            host=os.getenv("DB_HOST", "localhost"),
-            database=os.getenv("DB_NAME", "ecommerce"),
-            user=os.getenv("DB_USER", "postgres"),
-            password=os.getenv("DB_PASSWORD", "8319"),
-            port=os.getenv("DB_PORT", "5432"),
-            sslmode=os.getenv("DB_SSLMODE", "prefer")
+            database_url,
+            sslmode="require"
         )
 
         print(">>>>>>> Connection Established!")
@@ -19,5 +18,6 @@ def connection():
         print(">>>>>>> Connection Failed!")
         print(e)
         raise
+
 
 conn = connection()
